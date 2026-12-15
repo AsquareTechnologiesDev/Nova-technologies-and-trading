@@ -45,7 +45,7 @@ const sizeClasses: Record<Size, string> = {
 
 export const Button: React.FC<ButtonProps | LinkButtonProps> = (props) => {
   const { variant = 'primary', size = 'md', className = '', children } = props;
-  const classes = `inline-flex items-center justify-center transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:bg-[#E5E7EB] disabled:text-[#6B7280] disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+  const classes = `inline-flex min-h-11 items-center justify-center transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:bg-[#E5E7EB] disabled:text-[#6B7280] disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
 
   if ('to' in props && props.to !== undefined) {
     return (

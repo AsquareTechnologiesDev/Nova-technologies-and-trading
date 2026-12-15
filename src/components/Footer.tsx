@@ -1,16 +1,16 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, Clock } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 import { Logo } from './Logo';
 import { CATEGORIES, COMPANY_CONFIG } from '../data/catalog';
 
 export const Footer: React.FC = () => {
   return (
     <footer className="bg-[#081529] text-white border-t border-[#0B1F3A]">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 items-start">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 sm:pt-14">
+        <div className="grid grid-cols-2 gap-6 sm:gap-8 md:grid-cols-12 md:items-start">
           {/* Company */}
-          <div className="lg:col-span-4">
+          <div className="col-span-2 md:col-span-4">
             <Link to="/" className="inline-block">
               <Logo variant="dark" />
             </Link>
@@ -20,11 +20,11 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Quick Links */}
-          <div className="lg:col-span-2">
-            <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-white mb-4">
+          <div className="col-span-1 md:col-span-2">
+            <h3 className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.12em] text-white mb-3 sm:mb-4">
               Company
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-2 text-xs sm:space-y-2.5 sm:text-sm">
               <li>
                 <Link to="/" className="text-white/70 transition-colors hover:text-white">
                   Home
@@ -49,11 +49,11 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Products */}
-          <div className="lg:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-white mb-4">
+          <div className="col-span-1 md:col-span-3">
+            <h3 className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.12em] text-white mb-3 sm:mb-4">
               Products
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-2 text-xs sm:space-y-2.5 sm:text-sm">
               {CATEGORIES.map((cat) => (
                 <li key={cat.slug}>
                   <Link
@@ -68,11 +68,11 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Contact */}
-          <div className="lg:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-white mb-4">
+          <div className="col-span-2 md:col-span-3">
+            <h3 className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.12em] text-white mb-3 sm:mb-4">
               Contact
             </h3>
-            <ul className="space-y-3 text-sm text-white/70">
+            <ul className="space-y-3 text-xs leading-relaxed text-white/70 sm:text-sm">
               <li className="flex items-start gap-2.5">
                 <Mail className="w-4 h-4 text-white/80 shrink-0 mt-0.5" />
                 <span>{COMPANY_CONFIG.email}</span>
@@ -84,10 +84,6 @@ export const Footer: React.FC = () => {
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-white/80 shrink-0 mt-0.5" />
                 <span>{COMPANY_CONFIG.address}</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Clock className="w-4 h-4 text-white/80 shrink-0 mt-0.5" />
-                <span>{COMPANY_CONFIG.hours}</span>
               </li>
             </ul>
           </div>

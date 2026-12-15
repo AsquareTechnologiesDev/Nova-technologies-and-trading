@@ -12,7 +12,7 @@ export const About: React.FC = () => (
       <div className="mx-auto max-w-[1120px] rounded-[26px] border border-[#E7EAF2] bg-white p-5 shadow-[0_18px_60px_rgba(28,39,74,0.07)] sm:p-8 lg:p-10">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <p className="text-xs font-semibold text-[#687083]">About Nova</p>
-          <Link to="/contact" className="inline-flex items-center gap-2 rounded-full border border-[#E7EAF2] px-4 py-2 text-xs font-semibold text-[#31364A] transition-colors hover:border-[#3747B8] hover:text-[#3747B8]">
+          <Link to="/contact" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#E7EAF2] px-4 py-2 text-xs font-semibold text-[#31364A] transition-colors hover:border-[#3747B8] hover:text-[#3747B8]">
             Talk to our team <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -35,7 +35,7 @@ export const About: React.FC = () => (
     </section>
 
     <section id="our-story" className="px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
-      <div className="mx-auto grid max-w-[1120px] gap-5 lg:grid-cols-[1.05fr_0.95fr]">
+      <div className="mx-auto grid max-w-[1120px] gap-5 md:grid-cols-2 lg:grid-cols-[1.05fr_0.95fr]">
         <div className="relative isolate overflow-hidden rounded-[22px] bg-[#0B1F3A] p-6 text-white sm:p-8">
           <img src="/images/cat-cctv.jpg" alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover" />
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-br from-[#0B1F3A]/90 via-[#243D7A]/65 to-[#3747B8]/45" />
@@ -61,15 +61,15 @@ export const About: React.FC = () => (
     </section>
 
     <section aria-label="Nova at a glance" className="px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
-      <div className="mx-auto grid max-w-[1120px] grid-cols-1 overflow-hidden rounded-2xl border border-[#DCE1ED] bg-white sm:grid-cols-3">
+      <div className="mx-auto grid max-w-[1120px] grid-cols-3 gap-2 sm:grid-cols-3 sm:gap-0 sm:overflow-hidden sm:rounded-2xl sm:border sm:border-[#DCE1ED] sm:bg-white">
         {[
           { value: `${BRANDS.length}+`, label: 'Brands represented' },
           { value: `${PRODUCTS.length}+`, label: 'Products in our catalog' },
           { value: `${CATEGORIES.length}+`, label: 'Technology categories' },
         ].map((stat, index) => (
-          <div key={stat.label} className={`flex items-center gap-4 px-6 py-5 sm:justify-center sm:py-6 ${index > 0 ? 'border-t border-[#E8EAF1] sm:border-l sm:border-t-0' : ''}`}>
-            <p className="text-3xl font-extrabold tracking-tight text-[#3747B8] sm:text-4xl">{stat.value}</p>
-            <p className="max-w-[110px] text-xs font-medium leading-snug text-[#697184]">{stat.label}</p>
+          <div key={stat.label} className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl border border-[#DCE1ED] bg-white px-2 py-3 text-center sm:flex-row sm:rounded-none sm:border-0 sm:px-6 sm:py-6 sm:text-left ${index > 0 ? 'sm:border-l sm:border-t-0 sm:border-l-[#E8EAF1]' : ''}`}>
+            <p className="text-2xl font-extrabold tracking-tight text-[#3747B8] sm:text-4xl">{stat.value}</p>
+            <p className="max-w-[110px] text-[10px] font-medium leading-snug text-[#697184] sm:text-xs">{stat.label}</p>
           </div>
         ))}
       </div>
@@ -119,13 +119,13 @@ export const About: React.FC = () => (
     </section>
 
     <section className="px-4 pb-12 pt-7 sm:px-6 sm:pb-16 sm:pt-12 lg:px-8">
-      <div className="mx-auto flex max-w-[1120px] flex-col gap-6 overflow-hidden rounded-[24px] bg-[#0B1F3A] p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-9">
-        <div className="max-w-xl">
+      <div className="cta-stack-at-320x568 mx-auto flex max-w-[1120px] flex-row items-center justify-between gap-3 overflow-hidden rounded-[24px] bg-[#0B1F3A] p-4 text-white sm:gap-6 sm:p-9">
+        <div className="min-w-0 max-w-xl">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/65">Let’s connect</p>
-          <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Have a project in mind?</h2>
-          <p className="mt-2 text-sm leading-relaxed text-white/75">Tell us what you’re looking to build. Our team can help you explore a suitable solution.</p>
+          <h2 className="mt-1 text-lg font-extrabold leading-tight tracking-tight text-white sm:mt-2 sm:text-3xl">Have a project in mind?</h2>
+          <p className="mt-2 hidden text-sm leading-relaxed text-white/75 sm:block">Tell us what you’re looking to build. Our team can help you explore a suitable solution.</p>
         </div>
-        <Link to="/contact" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-[#3545B2] transition-colors hover:bg-[#EEF0FF]">
+        <Link to="/contact" className="cta-action-at-320x568 inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3 py-2 text-[10px] font-bold text-[#3545B2] transition-colors hover:bg-[#EEF0FF] sm:gap-2 sm:px-5 sm:py-3 sm:text-sm">
           Join our community <ArrowRight className="h-4 w-4" />
         </Link>
       </div>

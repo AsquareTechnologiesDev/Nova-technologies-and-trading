@@ -45,7 +45,7 @@ export const ProductDetailPage: React.FC = () => {
           <span className="text-[#111111] font-semibold">{product.model_number}</span>
         </nav>
 
-        <div className="bg-[#F7F8FA] border border-[#E5E7EB] rounded-3xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="bg-[#F7F8FA] border border-[#E5E7EB] rounded-3xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5">
             <div className="aspect-[4/3] bg-white rounded-2xl overflow-hidden border border-[#E5E7EB] p-4 flex items-center justify-center">
               <img src={product.image} alt={product.name} className="max-h-full w-auto object-contain" />

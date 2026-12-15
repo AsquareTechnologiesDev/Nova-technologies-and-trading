@@ -23,7 +23,7 @@ export const Logo: React.FC<LogoProps> = ({ variant = 'dark', className = '' }) 
 
       <div className="flex flex-col leading-none">
         <span
-          className="font-extrabold tracking-[0.12em] text-[18px] uppercase"
+          className="font-extrabold tracking-[0.12em] text-[22px] uppercase sm:text-[24px]"
           style={{ color: wordmarkColor, fontFamily: 'var(--font-heading)' }}
         >
           NOVA

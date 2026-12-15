@@ -96,7 +96,7 @@ export const Contact: React.FC = () => {
       </section>
 
       <section className="pb-16 lg:pb-20">
-        <div className="mx-auto grid max-w-[1080px] grid-cols-1 items-start gap-10 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:px-8">
+        <div className="mx-auto grid max-w-[1080px] grid-cols-1 items-start gap-8 px-4 sm:px-6 md:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:px-8">
           {/* Contact Information */}
           <aside className="space-y-7 py-2">
             <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#111111] sm:text-4xl">Get in touch</h2>

@@ -6,6 +6,7 @@ interface SectionHeadingProps {
   description?: string;
   align?: 'left' | 'center';
   className?: string;
+  descriptionClassName?: string;
 }
 
 export const SectionHeading: React.FC<SectionHeadingProps> = ({
@@ -14,6 +15,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   description,
   align = 'left',
   className = '',
+  descriptionClassName = '',
 }) => {
   const alignClasses = align === 'center' ? 'text-center mx-auto max-w-2xl' : 'max-w-2xl';
 
@@ -31,7 +33,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
         {title}
       </h2>
       {description && (
-        <p className="mt-3.5 text-sm sm:text-base leading-relaxed text-[#555E6B]">
+        <p className={`mt-3.5 text-sm sm:text-base leading-relaxed text-[#555E6B] ${descriptionClassName}`}>
           {description}
         </p>
       )}

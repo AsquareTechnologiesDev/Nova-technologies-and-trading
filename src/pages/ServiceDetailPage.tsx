@@ -65,7 +65,7 @@ export const ServiceDetailPage: React.FC = () => {
           <span aria-current="page" className="font-semibold text-[#111111]">{service.title}</span>
         </nav>
 
-        <section className="grid grid-cols-1 gap-7 rounded-3xl border border-[#E5E7EB] bg-[#F7F8FA] p-5 sm:p-7 lg:grid-cols-12 lg:gap-10 lg:p-10">
+        <section className="grid grid-cols-1 gap-7 rounded-3xl border border-[#E5E7EB] bg-[#F7F8FA] p-5 sm:p-7 md:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:p-10">
           <div className="lg:col-span-5">
             <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white">
               <img src={service.image} alt={service.title} className="h-full w-full object-cover" />
@@ -113,10 +113,10 @@ export const ServiceDetailPage: React.FC = () => {
               </Link>
               {relatedProducts.length > 1 && (
                 <div className="flex items-center gap-2">
-                  <button type="button" onClick={() => moveRelatedProducts(-1)} disabled={!relatedScroll.canGoBack} aria-label="Previous related products" className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D7DEE8] bg-white text-[#0B1F3A] transition hover:bg-[#F3F6FA] disabled:cursor-not-allowed disabled:opacity-35">
+                  <button type="button" onClick={() => moveRelatedProducts(-1)} disabled={!relatedScroll.canGoBack} aria-label="Previous related products" className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D7DEE8] bg-white text-[#0B1F3A] transition hover:bg-[#F3F6FA] disabled:cursor-not-allowed disabled:opacity-35">
                     <ChevronLeft className="h-4 w-4" />
                   </button>
-                  <button type="button" onClick={() => moveRelatedProducts(1)} disabled={!relatedScroll.canGoForward} aria-label="Next related products" className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0B1F3A] text-white transition hover:bg-[#081529] disabled:cursor-not-allowed disabled:opacity-35">
+                  <button type="button" onClick={() => moveRelatedProducts(1)} disabled={!relatedScroll.canGoForward} aria-label="Next related products" className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0B1F3A] text-white transition hover:bg-[#081529] disabled:cursor-not-allowed disabled:opacity-35">
                     <ChevronRight className="h-4 w-4" />
                   </button>
                 </div>

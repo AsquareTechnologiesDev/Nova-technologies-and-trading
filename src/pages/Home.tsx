@@ -14,34 +14,34 @@ export const Home: React.FC = () => {
   const [productScroll, setProductScroll] = useState({ canGoBack: false, canGoForward: true });
   const heroSlides = [
     {
-      eyebrow: 'Connectivity / Infrastructure',
-      title: 'Enterprise Networking, Wi-Fi & Structured Cabling',
-      description: 'Managed switching, commercial wireless coverage, and Cat6/Cat6A and fiber optic cabling infrastructure built for dependable facility connectivity.',
-      image: '/images/hero-networking.jpg',
-      alt: 'Network equipment and structured cabling in a data center',
-      link: '/products?category=networking-wifi',
-      action: 'Explore Networking',
-      service: 'Wi-Fi & Networking Systems',
-    },
-    {
-      eyebrow: 'Security / Surveillance',
-      title: 'Integrated CCTV for Safer, Smarter Spaces',
-      description: 'Commercial surveillance systems planned around your property, monitoring needs and day-to-day operations.',
-      image: '/images/hero-infrastructure.jpg',
-      alt: 'Secure technology infrastructure in a modern facility',
+      eyebrow: 'ELV SECURITY · CCTV SURVEILLANCE',
+      title: 'CCTV Systems Planned Around Your Site',
+      description: 'Camera coverage, recording and remote monitoring designed around your property and day-to-day security needs.',
+      image: '/images/hero-cctv-user.jpg',
+      alt: 'Dome CCTV cameras installed on a building ceiling',
       link: '/products?category=cctv-systems',
       action: 'Explore Security',
       service: 'CCTV Surveillance Systems',
     },
     {
-      eyebrow: 'Technology / Facilities',
-      title: 'Connected Systems for Modern Buildings',
-      description: 'Bring security, communication and building connectivity together with coordinated supply and integration.',
-      image: '/images/ind-commercial.jpg',
-      alt: 'Modern commercial building with integrated technology infrastructure',
-      link: '/products',
-      action: 'Explore Solutions',
-      service: 'Integrated Electronic Systems',
+      eyebrow: 'ELV NETWORKS · STRUCTURED CABLING',
+      title: 'The Network Backbone Behind Connected Buildings',
+      description: 'Cat6 and fibre cabling, racks, switches and Wi-Fi coordinated to support surveillance, access control and everyday connectivity.',
+      image: '/images/hero-networking-user.jpg',
+      alt: 'Structured fibre cabling and network equipment installation',
+      link: '/products?category=networking-wifi',
+      action: 'Explore Networking',
+      service: 'Wi-Fi & Networking Systems',
+    },
+    {
+      eyebrow: 'ACCESS CONTROL · BIOMETRICS · INTERCOM',
+      title: 'Secure Entrances. Simpler Visitor Access.',
+      description: 'Access control and intercom systems to help manage staff, residents and visitors at every entry point.',
+      image: '/images/hero-access-control-user.png',
+      alt: 'Card and fingerprint access control at a secured entrance',
+      link: '/products?category=access-control-biometrics',
+      action: 'Explore Access Control',
+      service: 'Access Control & Biometric Systems',
     },
   ];
 
@@ -69,7 +69,7 @@ export const Home: React.FC = () => {
   return (
     <div className="bg-white text-[#111111]">
       {/* Rotating connectivity hero */}
-      <section className="relative isolate min-h-[430px] overflow-hidden bg-[#081529] sm:min-h-[490px] lg:min-h-[540px]">
+      <section className="relative isolate min-h-[380px] overflow-hidden bg-[#081529] sm:min-h-[490px] lg:min-h-[540px]">
         <img
           key={slide.image}
           src={slide.image}
@@ -78,15 +78,15 @@ export const Home: React.FC = () => {
         />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,17,32,0.93)_0%,rgba(7,25,46,0.82)_50%,rgba(7,25,46,0.42)_100%)]" />
 
-        <div className="mx-auto flex min-h-[430px] max-w-[1240px] items-center px-4 py-16 sm:min-h-[490px] sm:px-6 lg:min-h-[540px] lg:px-8">
+        <div className="mx-auto flex min-h-[380px] max-w-[1240px] items-center px-4 py-10 sm:min-h-[490px] sm:px-6 sm:py-16 lg:min-h-[540px] lg:px-8">
           <div className="max-w-2xl text-white">
             <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.24em] text-white/70 sm:text-xs">
               {slide.eyebrow}
             </p>
-            <h1 key={slide.title} className="animate-fade-slide-up text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 key={slide.title} className="animate-fade-slide-up text-[28px] font-extrabold leading-[1.1] tracking-tight text-white min-[375px]:text-[32px] min-[390px]:text-[34px] sm:text-5xl lg:text-6xl">
               {slide.title}
             </h1>
-            <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
+            <p className="mt-4 max-w-xl text-[12px] leading-relaxed text-white/80 min-[390px]:text-[13px] sm:mt-5 sm:text-base">
               {slide.description}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -108,7 +108,7 @@ export const Home: React.FC = () => {
             </div>
             <div className="mt-7 flex items-center gap-2" aria-label="Choose hero slide">
               {heroSlides.map((item, index) => (
-                <button key={item.eyebrow} type="button" onClick={() => setActiveSlide(index)} aria-label={`Show slide ${index + 1}: ${item.eyebrow}`} aria-current={activeSlide === index} className={`h-1.5 rounded-full transition-all ${activeSlide === index ? 'w-8 bg-white' : 'w-4 bg-white/40 hover:bg-white/70'}`} />
+                <button key={item.eyebrow} type="button" onClick={() => setActiveSlide(index)} aria-label={`Show slide ${index + 1}: ${item.eyebrow}`} aria-current={activeSlide === index} className={`relative flex h-11 w-11 items-center justify-center rounded-full after:h-1.5 after:rounded-full after:transition-all lg:h-auto lg:min-h-0 lg:min-w-0 lg:w-auto lg:rounded-none ${activeSlide === index ? 'after:w-8 after:bg-white' : 'after:w-4 after:bg-white/40 hover:after:bg-white/70'}`} />
               ))}
             </div>
           </div>
@@ -117,11 +117,11 @@ export const Home: React.FC = () => {
 
       {/* Brand strip */}
       <section className="overflow-hidden border-b border-[#E5E7EB] bg-white" aria-label="Brands we supply">
-        <div className="brand-marquee-track mx-auto flex w-max items-stretch">
+        <div className="brand-marquee-track mx-auto flex w-max items-stretch gap-4 sm:gap-6">
           {[...BRANDS, ...BRANDS].map((brand, index) => (
             <Link key={`${brand.slug}-${index}`} to={`/products?brand=${brand.slug}`} tabIndex={index >= BRANDS.length ? -1 : undefined} aria-hidden={index >= BRANDS.length} className="group flex h-[68px] min-w-[160px] items-center justify-center gap-3 px-5 py-3 transition-opacity hover:opacity-100 sm:min-w-[185px]">
-              <BrandLogo brandSlug={brand.slug} brandName={brand.name} className="h-7 w-8 opacity-65 grayscale transition-all group-hover:opacity-100 group-hover:grayscale-0" />
-              <span className="whitespace-nowrap text-[11px] font-semibold tracking-wide text-[#98A2B3] transition-colors group-hover:text-[#555E6B]">{brand.name}</span>
+              <BrandLogo brandSlug={brand.slug} brandName={brand.name} className="h-10 w-11 shrink-0 transition-transform group-hover:scale-105" />
+              <span className="whitespace-nowrap text-sm font-semibold tracking-wide text-slate-700 transition-colors group-hover:text-[#3547B8] sm:text-base">{brand.name}</span>
             </Link>
           ))}
         </div>
@@ -129,7 +129,7 @@ export const Home: React.FC = () => {
 
       {/* About and reasons to choose Nova */}
       <section id="about-company" className="border-b border-[#E5E7EB] bg-white py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+        <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-10 px-4 sm:px-6 md:grid-cols-2 lg:gap-16 lg:px-8">
           <div className="grid h-[320px] grid-cols-6 grid-rows-2 gap-3 sm:h-[390px]">
             <div className="col-span-6 row-span-1 overflow-hidden rounded-lg">
               <img src="/images/about-engineering.jpg" alt="Engineer working with building technology infrastructure" loading="lazy" className="h-full w-full object-cover" />
@@ -157,67 +157,70 @@ export const Home: React.FC = () => {
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading title="Our Services" />
-            <Link to="/products#services" className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-[#0B1F3A] hover:text-[#081529]">
+            <Link to="/products#services" className="hidden shrink-0 items-center gap-1.5 text-xs font-bold text-[#0B1F3A] hover:text-[#081529] sm:inline-flex">
               All Services <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
           <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((service) => (
-              <Link
-                key={service.slug}
-                to={`/services/${service.slug}`}
-                className="group relative h-[190px] overflow-hidden rounded-lg bg-[#081529] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:h-[205px]"
-              >
-                <div className="absolute inset-0 overflow-hidden">
-                  <img
-                    src={service.image}
-                    alt={service.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover opacity-75 transition-transform duration-500 group-hover:scale-[1.04]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#071629] via-[#071629]/35 to-transparent" />
-                </div>
-                <div className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
-                  <h3 className="text-sm font-bold leading-snug text-white">
-                    {service.title}
-                  </h3>
-                  <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-white/80">
-                    {service.short_description}
-                  </p>
-                  <span className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-bold text-white">
-                    Learn More
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </div>
-              </Link>
-            ))}
+            {SERVICES.map((service, index) => {
+              const imageOnRight = index % 2 === 0;
+              return (
+                <Link
+                  key={service.slug}
+                  to={`/services/${service.slug}`}
+                  className={`group relative flex h-[116px] flex-row overflow-hidden rounded-xl border border-[#E5E7EB] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:aspect-auto sm:h-[205px] sm:rounded-lg sm:border-0 sm:bg-[#081529] ${index >= 4 ? 'hidden sm:flex' : ''}`}
+                >
+                  <div className={`relative h-full w-[104px] shrink-0 overflow-hidden sm:absolute sm:inset-0 sm:order-none sm:h-auto sm:w-auto sm:flex-none ${imageOnRight ? 'order-2' : 'order-1'}`}>
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] sm:opacity-75"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#071629]/55 via-[#071629]/15 to-transparent sm:bg-gradient-to-t sm:from-[#071629] sm:via-[#071629]/35 sm:to-transparent" />
+                  </div>
+                  <div className={`relative flex min-w-0 flex-1 flex-col justify-center bg-white p-3 text-[#111111] sm:absolute sm:inset-x-0 sm:bottom-0 sm:order-none sm:flex-none sm:bg-transparent sm:p-5 sm:text-white ${imageOnRight ? 'order-1' : 'order-2'}`}>
+                    <h3 className="text-sm font-bold leading-snug text-[#111111] sm:text-white">
+                      {service.title}
+                    </h3>
+                    <p className="mt-1 line-clamp-1 text-[11px] leading-relaxed text-[#667085] sm:line-clamp-2 sm:text-white/80">
+                      {service.short_description}
+                    </p>
+                    <span className="mt-2 hidden items-center gap-1.5 text-[11px] font-bold text-white sm:inline-flex">
+                      Learn More
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
+          <Link to="/products#services" className="mx-auto mt-7 flex min-h-11 w-fit items-center justify-center gap-2 rounded-full bg-[#0B1F3A] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#081529] sm:hidden">
+            View Services <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </section>
 
       {/* Featured products */}
       <section className="bg-white py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <div className="relative mb-9 flex flex-col items-center gap-4">
+          <div className="relative mb-7 flex flex-col items-center gap-4 lg:mb-9">
             <SectionHeading
               align="center"
               eyebrow="Hardware Showcase"
               title="Popular Products"
               description="Selected models across surveillance, networking, public address, cabling, access control, and intercom."
+              descriptionClassName="hidden sm:block"
             />
-            <Link
-              to="/products"
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#0B1F3A] hover:text-[#081529] sm:absolute sm:right-0 sm:top-2"
-            >
-              View Full Catalogue
-              <ArrowRight className="h-4 w-4" />
+            <Link to="/products" className="hidden items-center gap-2 text-sm font-bold text-[#0B1F3A] hover:text-[#081529] lg:absolute lg:right-0 lg:top-2 lg:inline-flex">
+              View Full Catalogue <ArrowRight className="h-4 w-4" />
             </Link>
-            <div className="flex items-center gap-2 sm:absolute sm:bottom-0 sm:right-0">
-              <button type="button" onClick={() => moveProductTrack(-1)} disabled={!productScroll.canGoBack} aria-label="Previous products" className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D7DEE8] bg-white text-[#0B1F3A] transition hover:bg-[#F3F6FA] disabled:cursor-not-allowed disabled:opacity-35">
+            <div className="absolute right-0 top-1/2 hidden -translate-y-1/2 items-center gap-2 lg:flex">
+              <button type="button" onClick={() => moveProductTrack(-1)} disabled={!productScroll.canGoBack} aria-label="Previous products" className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D7DEE8] bg-white text-[#0B1F3A] transition hover:bg-[#F3F6FA] disabled:cursor-not-allowed disabled:opacity-35">
                 <ChevronLeft className="h-4 w-4" />
               </button>
-              <button type="button" onClick={() => moveProductTrack(1)} disabled={!productScroll.canGoForward} aria-label="Next products" className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0B1F3A] text-white transition hover:bg-[#081529] disabled:cursor-not-allowed disabled:opacity-35">
+              <button type="button" onClick={() => moveProductTrack(1)} disabled={!productScroll.canGoForward} aria-label="Next products" className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0B1F3A] text-white transition hover:bg-[#081529] disabled:cursor-not-allowed disabled:opacity-35">
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
@@ -225,20 +228,31 @@ export const Home: React.FC = () => {
           <div ref={productTrackRef} onScroll={updateProductScroll} className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {featuredProducts.map((product) => (
               <div key={product.id} className="home-product-slide snap-start">
-                <ProductCard product={product} showFeatures />
+                <ProductCard product={product} showFeatures mobileCompact iconOnlyActions showEnquiry hideEnquiryOnMobile />
               </div>
             ))}
           </div>
-          <div className="mt-8 grid grid-cols-2 overflow-hidden rounded-xl border border-[#E3E8EF] bg-[#F3F6FA] sm:grid-cols-4">
+          <div className="mt-5 flex items-center justify-center gap-2 lg:hidden">
+            <button type="button" onClick={() => moveProductTrack(-1)} disabled={!productScroll.canGoBack} aria-label="Previous products" className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D7DEE8] bg-white text-[#0B1F3A] transition hover:bg-[#F3F6FA] disabled:cursor-not-allowed disabled:opacity-35">
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button type="button" onClick={() => moveProductTrack(1)} disabled={!productScroll.canGoForward} aria-label="Next products" className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0B1F3A] text-white transition hover:bg-[#081529] disabled:cursor-not-allowed disabled:opacity-35">
+              <ChevronRight className="h-4 w-4" />
+            </button>
+            <Link to="/products" className="inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#0B1F3A] px-4 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#081529]">
+              View Full Catalogue <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="mt-8 grid grid-cols-4 overflow-hidden rounded-xl border border-[#E3E8EF] bg-[#F3F6FA]">
             {[
               { title: 'Product selection', Icon: Boxes },
               { title: 'System planning', Icon: ClipboardCheck },
               { title: 'Supply & installation', Icon: Wrench },
               { title: 'Integration support', Icon: Headset },
             ].map(({ title, Icon }) => (
-              <div key={title} className="flex min-h-[88px] items-center gap-3 border-b border-r border-[#E3E8EF] px-4 py-4 sm:min-h-[100px] sm:justify-center sm:border-b-0">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E2E8F0] text-[#0B1F3A]"><Icon className="h-5 w-5" /></span>
-                <span className="text-xs font-bold text-[#253349] sm:text-sm">{title}</span>
+              <div key={title} className="flex min-h-[82px] flex-col items-center justify-center gap-1 border-r border-[#E3E8EF] px-1.5 py-2 text-center last:border-r-0 sm:min-h-[100px] sm:flex-row sm:gap-3 sm:px-4 sm:py-4 sm:text-left sm:last:border-r">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E2E8F0] text-[#0B1F3A] sm:h-10 sm:w-10"><Icon className="h-4 w-4 sm:h-5 sm:w-5" /></span>
+                <span className="text-[9px] font-bold leading-tight text-[#253349] sm:text-sm">{title}</span>
               </div>
             ))}
           </div>
@@ -248,7 +262,7 @@ export const Home: React.FC = () => {
       {/* All brands */}
       <section className="border-t border-[#E5E7EB] bg-white py-12 lg:py-16">
         <div className="mx-auto grid max-w-[1240px] items-center gap-7 px-4 sm:px-6 lg:grid-cols-[220px_1fr] lg:px-8">
-          <h2 className="max-w-[190px] text-xl font-extrabold leading-snug text-[#111111]">Trusted by our customers &amp; partners</h2>
+          <h2 className="max-w-[190px] text-xl font-extrabold leading-snug text-[#111111]">Our customers &amp; partners</h2>
           <div className="grid grid-cols-3 border-l border-[#E5E7EB] sm:grid-cols-4">
             {BRANDS.map((brand) => (
               <Link
@@ -268,9 +282,12 @@ export const Home: React.FC = () => {
         eyebrow="Nova Technologies & Trading"
         headline="Ready to secure what matters most?"
         description="Talk with our team about the right systems for your space."
+        hideDescriptionOnSmall
+        hideEyebrowOnSmall
         buttonLabel="Get in Touch"
         buttonTo="/contact"
         image="/images/ind-commercial.jpg"
+        compactOnSmall
       />
     </div>
   );

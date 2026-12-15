@@ -12,6 +12,11 @@
   --color-surface: #FFFFFF;
   --color-surface-card: #F7F8FA;
   --color-border: #E5E7EB;
+
+  /* Mobile: 320–767px, tablet: 768–1199px, desktop: 1200px and wider. */
+  --breakpoint-sm: 48rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 75rem;
 }
 
 @layer base {
@@ -20,12 +25,33 @@
     font-family: var(--font-sans);
     color: #111111;
     background-color: #FFFFFF;
+    min-width: 320px;
+    overflow-x: clip;
+  }
+
+  body, #root {
+    min-width: 320px;
+    min-height: 100%;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
     color: #111111;
     letter-spacing: -0.025em;
+  }
+
+  button, input[type='button'], input[type='submit'] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  img, video {
+    max-width: 100%;
+  }
+
+  main, section, article, header, footer {
+    min-width: 0;
   }
 }
 
@@ -49,15 +75,34 @@
   animation: brandMarquee 42s linear infinite;
 }
 
+@media (width: 320px) and (height: 568px) {
+  .cta-stack-at-320x568 {
+    min-height: 190px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .cta-action-at-320x568 {
+    align-self: center;
+    margin-top: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .home-product-slide { flex-basis: 100%; }
+}
+
 .home-product-slide {
   flex: 0 0 100%;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .home-product-slide { flex-basis: calc((100% - 20px) / 2); }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   .home-product-slide { flex-basis: calc((100% - 40px) / 3); }
 }
 

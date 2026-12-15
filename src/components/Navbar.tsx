@@ -55,7 +55,7 @@ export const Navbar: React.FC = () => {
             <div className="flex items-center">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#0B1F3A] text-white text-xs font-semibold hover:bg-[#081529] transition-colors"
+                className="inline-flex min-h-11 items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#0B1F3A] text-white text-xs font-semibold hover:bg-[#081529] transition-colors"
               >
                 <span>Enquire Now</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -67,7 +67,7 @@ export const Navbar: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center p-2.5 rounded-full border border-[#E5E7EB] bg-[#F7F8FA] text-[#111111] hover:border-[#0B1F3A]"
+            className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E5E7EB] bg-[#F7F8FA] text-[#111111] hover:border-[#0B1F3A]"
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           >

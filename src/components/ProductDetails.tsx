@@ -73,7 +73,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
           </div>
         </div>
 
-        <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-5 space-y-4">
             <div className="aspect-[4/3] bg-[#F7F8FA] rounded-xl overflow-hidden border border-[#E5E7EB]">
               <img

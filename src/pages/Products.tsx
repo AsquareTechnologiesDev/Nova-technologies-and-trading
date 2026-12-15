@@ -86,31 +86,31 @@ export const Products: React.FC = () => {
             <h1 className="text-3xl font-extrabold leading-tight text-[#111111] sm:text-4xl lg:text-5xl">
               Products &amp; Services
             </h1>
-            <div className="mx-auto mt-8 grid max-w-5xl grid-cols-1 gap-4 text-left sm:grid-cols-2">
+            <div className="mx-auto mt-8 grid max-w-5xl grid-cols-2 gap-3 text-left sm:gap-4">
               <a
                 href="#products"
-                className="group relative isolate flex min-h-[190px] items-end overflow-hidden rounded-2xl bg-[#0B1F3A] p-5 text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3747B8] focus-visible:ring-offset-2 sm:min-h-[220px] sm:p-6"
+                className="group relative isolate flex aspect-square min-w-0 items-end overflow-hidden rounded-2xl bg-[#0B1F3A] p-3 text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3747B8] focus-visible:ring-offset-2 sm:aspect-auto sm:min-h-[220px] sm:p-6"
               >
                 <img src="/images/cat-cctv.jpg" alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#071629]/95 via-[#071629]/45 to-[#071629]/5" />
                 <span className="flex w-full items-end justify-between gap-3">
                   <span>
-                    <span className="block text-lg font-bold text-white sm:text-xl">Product Catalogue</span>
-                    <span className="mt-1 block text-xs text-white/85">Browse {PRODUCTS.length} hardware products</span>
+                    <span className="block text-sm font-bold leading-tight text-white sm:text-xl">Product Catalogue</span>
+                    <span className="mt-1 block text-[10px] leading-tight text-white/85 sm:text-xs">Browse {PRODUCTS.length} hardware products</span>
                   </span>
                   <span className="mb-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm"><ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span>
                 </span>
               </a>
               <a
                 href="#services"
-                className="group relative isolate flex min-h-[190px] items-end overflow-hidden rounded-2xl bg-[#0B1F3A] p-5 text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3747B8] focus-visible:ring-offset-2 sm:min-h-[220px] sm:p-6"
+                className="group relative isolate flex aspect-square min-w-0 items-end overflow-hidden rounded-2xl bg-[#0B1F3A] p-3 text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3747B8] focus-visible:ring-offset-2 sm:aspect-auto sm:min-h-[220px] sm:p-6"
               >
                 <img src="/images/hero-infrastructure.jpg" alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#071629]/95 via-[#071629]/45 to-[#071629]/5" />
                 <span className="flex w-full items-end justify-between gap-3">
                   <span>
-                    <span className="block text-lg font-bold text-white sm:text-xl">Our Services</span>
-                    <span className="mt-1 block text-xs text-white/85">Explore {SERVICES.length} integrated services</span>
+                    <span className="block text-sm font-bold leading-tight text-white sm:text-xl">Our Services</span>
+                    <span className="mt-1 block text-[10px] leading-tight text-white/85 sm:text-xs">Explore {SERVICES.length} integrated services</span>
                   </span>
                   <span className="mb-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm"><ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span>
                 </span>
@@ -134,7 +134,7 @@ export const Products: React.FC = () => {
 
           <div className="my-8">
             <h2 className="text-center text-2xl font-extrabold tracking-tight text-[#111111] sm:text-3xl">Product categories</h2>
-            <div className="mt-5 grid grid-cols-3 justify-items-center gap-x-2 gap-y-5 sm:grid-cols-4 sm:gap-x-4 lg:grid-cols-7">
+            <div className="-mx-4 mt-5 flex w-auto snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:w-auto sm:grid-cols-4 sm:justify-items-center sm:gap-x-4 sm:gap-y-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-7">
               {[
                 { slug: 'all', name: 'All Categories', image: '/images/hero-infrastructure.jpg' },
                 ...CATEGORIES.map((category) => ({ slug: category.slug, name: category.short_name, image: category.image })),
@@ -146,13 +146,13 @@ export const Products: React.FC = () => {
                     type="button"
                     aria-pressed={active}
                     onClick={() => handleCategoryChange(category.slug)}
-                    className="group flex w-full max-w-[132px] flex-col items-center gap-2 rounded-xl px-1 py-2 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3747B8] focus-visible:ring-offset-2"
+                    className="group flex w-[88px] shrink-0 snap-start flex-col items-center gap-1.5 rounded-xl px-1 py-2 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3747B8] focus-visible:ring-offset-2 sm:w-full sm:max-w-[132px] sm:gap-2"
                   >
-                    <span className={`relative block h-[76px] w-[76px] overflow-hidden rounded-full border-2 bg-[#E9EDF2] transition-all group-hover:scale-105 sm:h-[92px] sm:w-[92px] ${active ? 'border-[#3747B8] ring-4 ring-[#3747B8]/20 shadow-md' : 'border-white shadow-sm group-hover:border-[#B8C2F3]'}`}>
+                    <span className={`relative block h-[64px] w-[64px] overflow-hidden rounded-full border-2 bg-[#E9EDF2] transition-all group-hover:scale-105 sm:h-[76px] sm:w-[76px] lg:h-[92px] lg:w-[92px] ${active ? 'border-[#3747B8] ring-4 ring-[#3747B8]/20 shadow-md' : 'border-white shadow-sm group-hover:border-[#B8C2F3]'}`}>
                       <img src={category.image} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-cover" />
                       <span aria-hidden="true" className={`absolute inset-0 rounded-full transition-colors ${active ? 'bg-[#0B1F3A]/15' : 'bg-[#0B1F3A]/[0.04] group-hover:bg-transparent'}`} />
                     </span>
-                    <span className={`text-[11px] font-semibold leading-tight sm:text-xs ${active ? 'text-[#3747B8]' : 'text-[#555E6B] group-hover:text-[#0B1F3A]'}`}>{category.name}</span>
+                    <span className={`line-clamp-2 text-[10px] font-semibold leading-tight sm:text-xs ${active ? 'text-[#3747B8]' : 'text-[#555E6B] group-hover:text-[#0B1F3A]'}`}>{category.name}</span>
                   </button>
                 );
               })}
@@ -160,12 +160,15 @@ export const Products: React.FC = () => {
           </div>
 
           {filteredProducts.length > 0 ? (
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-6">
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
                   product={product}
                   showFeatures
+                  mobileCompact
+                  iconOnlyActions
+                  showEnquiry
                   onViewDetails={(p) => setActiveProduct(p)}
                 />
               ))}
@@ -188,9 +191,9 @@ export const Products: React.FC = () => {
             </div>
           )}
 
-          {/* Neutral Brands Bar */}
-          <div className="mt-14 pt-10 border-t border-[#E5E7EB]">
-            <div className="text-xs font-bold uppercase tracking-[0.12em] text-[#555E6B] mb-4">
+          {/* Catalogue brands remain visible outside the mobile layout. */}
+          <div className="mt-14 hidden border-t border-[#E5E7EB] pt-10 sm:block">
+            <div className="mb-4 text-xs font-bold uppercase tracking-[0.12em] text-[#555E6B]">
               Brands in Our Catalogue
             </div>
             <div className="flex flex-wrap gap-2.5">
@@ -199,10 +202,10 @@ export const Products: React.FC = () => {
                   key={brand.slug}
                   type="button"
                   onClick={() => handleBrandChange(brand.slug)}
-                  className={`px-4 py-2 rounded-full border text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-2 ${
+                  className={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
                     selectedBrand === brand.slug
-                      ? 'bg-[#0B1F3A] text-white border-[#0B1F3A]'
-                      : 'bg-[#F7F8FA] text-[#111111] border-[#E5E7EB] hover:border-[#0B1F3A]'
+                      ? 'border-[#0B1F3A] bg-[#0B1F3A] text-white'
+                      : 'border-[#E5E7EB] bg-[#F7F8FA] text-[#111111] hover:border-[#0B1F3A]'
                   }`}
                 >
                   <BrandLogo brandSlug={brand.slug} brandName={brand.name} className="h-5 w-5" />
@@ -211,6 +214,7 @@ export const Products: React.FC = () => {
               ))}
             </div>
           </div>
+
         </div>
       </section>
 
@@ -221,6 +225,7 @@ export const Products: React.FC = () => {
             eyebrow="Our Services"
             title="Integrated Electronic System Services"
             description="Supply, installation, and integration across six core low-voltage disciplines."
+            descriptionClassName="hidden sm:block"
           />
 
           <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -258,9 +263,12 @@ export const Products: React.FC = () => {
         eyebrow="WhatsApp Direct Enquiry"
         headline="Need a Product or System Recommendation?"
         description="Send your enquiry directly to our team on WhatsApp."
+        hideDescriptionOnSmall
         buttonLabel="Enquire Now"
         buttonTo="/contact"
         image="/images/ind-commercial.jpg"
+        compactOnSmall
+        inlineOnSmall
       />
 
       <ProductDetails

@@ -61,8 +61,7 @@ export const COMPANY_CONFIG = {
     'Our areas of expertise include CCTV surveillance, access control, audio and video intercom, public address systems, Wi-Fi and networking, and structured cabling infrastructure.',
   email: 'Info@novatechnologies.co.in',
   phone: '+91 85940 16276',
-  address: 'Kolayil House, Velikkad Post, Mundur-II, Palakkad, Kerala, 678592',
-  hours: '[To Be Confirmed]',
+  address: '12/261-Highway Gardens, Chandranagar - Palakkad,678007',
   // Connected WhatsApp destination number (E.164 digits without +). Can also be set via VITE_WHATSAPP_NUMBER.
   whatsappNumber: (import.meta.env.VITE_WHATSAPP_NUMBER as string) || '918594016276',
 };
