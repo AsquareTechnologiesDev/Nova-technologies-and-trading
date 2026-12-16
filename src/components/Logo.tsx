@@ -16,7 +16,7 @@ export const Logo: React.FC<LogoProps> = ({ variant = 'dark', className = '' }) 
   return (
     <div className={`inline-flex items-center gap-3 select-none ${className}`}>
       <img
-        src="/images/nova-logo.png"
+        src="/images/nova-logo-primary.png"
         alt="Nova Technologies & Trading Logo"
         className="h-10 w-10 rounded-md object-contain shrink-0 bg-[#232323] p-0.5"
       />

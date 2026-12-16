@@ -262,7 +262,7 @@ export const Home: React.FC = () => {
       {/* All brands */}
       <section className="border-t border-[#E5E7EB] bg-white py-12 lg:py-16">
         <div className="mx-auto grid max-w-[1240px] items-center gap-7 px-4 sm:px-6 lg:grid-cols-[220px_1fr] lg:px-8">
-          <h2 className="max-w-[190px] text-xl font-extrabold leading-snug text-[#111111]">Our customers &amp; partners</h2>
+          <h2 className="max-w-[190px] text-xl font-extrabold leading-snug text-[#111111]">Our Brands &amp; Partners</h2>
           <div className="grid grid-cols-3 border-l border-[#E5E7EB] sm:grid-cols-4">
             {BRANDS.map((brand) => (
               <Link

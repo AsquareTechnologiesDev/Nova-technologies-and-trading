@@ -5,6 +5,7 @@ import {
   AlertCircle,
   CheckCircle2,
   ExternalLink,
+  ChevronDown,
 } from 'lucide-react';
 import { COMPANY_CONFIG, SERVICES, StaticProduct } from '../data/catalog';
 import { Button } from '../components/Button';
@@ -15,6 +16,23 @@ const TOPIC_OPTIONS = [
   'General Enquiry',
 ];
 
+const WHATSAPP_RETURN_KEY = 'nova-whatsapp-enquiry-pending';
+
+const COUNTRY_CODES = [
+  { country: 'India', code: '+91', flag: '🇮🇳' },
+  { country: 'United States / Canada', code: '+1', flag: '🇺🇸' },
+  { country: 'United Kingdom', code: '+44', flag: '🇬🇧' },
+  { country: 'United Arab Emirates', code: '+971', flag: '🇦🇪' },
+  { country: 'Australia', code: '+61', flag: '🇦🇺' },
+  { country: 'Singapore', code: '+65', flag: '🇸🇬' },
+  { country: 'Saudi Arabia', code: '+966', flag: '🇸🇦' },
+  { country: 'Qatar', code: '+974', flag: '🇶🇦' },
+  { country: 'Oman', code: '+968', flag: '🇴🇲' },
+  { country: 'Bahrain', code: '+973', flag: '🇧🇭' },
+  { country: 'Sri Lanka', code: '+94', flag: '🇱🇰' },
+  { country: 'Bangladesh', code: '+880', flag: '🇧🇩' },
+];
+
 export const Contact: React.FC = () => {
   const location = useLocation();
   const navState = location.state as {
@@ -23,6 +41,8 @@ export const Contact: React.FC = () => {
   } | null;
 
   const [name, setName] = useState('');
+  const [countryCode, setCountryCode] = useState('+91');
+  const selectedCountry = COUNTRY_CODES.find(({ code }) => code === countryCode) ?? COUNTRY_CODES[0];
   const [phone, setPhone] = useState('');
   const [topic, setTopic] = useState(SERVICES[0].title);
   const [notes, setNotes] = useState('');
@@ -44,9 +64,8 @@ export const Contact: React.FC = () => {
     if (!name.trim() || name.trim().length < 2) {
       next.name = 'Please enter your name.';
     }
-    const digits = phone.replace(/\D/g, '');
-    if (digits.length < 7) {
-      next.phone = 'Please enter a valid phone number.';
+    if (!/^\d{7,14}$/.test(phone)) {
+      next.phone = 'Enter 7 to 14 digits for the local phone number.';
     }
     if (!topic.trim()) {
       next.topic = 'Please select a service topic.';
@@ -67,7 +86,7 @@ export const Contact: React.FC = () => {
     const lines = [
       'NEW WEBSITE ENQUIRY — NOVA TECHNOLOGIES & TRADING',
       `Name: ${name.trim()}`,
-      `Phone Number: ${phone.trim()}`,
+      `Phone Number: ${countryCode} ${phone}`,
       `Topic: ${topic}`,
     ];
     if (notes.trim()) {
@@ -77,6 +96,7 @@ export const Contact: React.FC = () => {
     const encoded = encodeURIComponent(lines.join('\n'));
     const url = `https://wa.me/${destination}?text=${encoded}`;
     setWhatsappUrl(url);
+    sessionStorage.setItem(WHATSAPP_RETURN_KEY, String(Date.now()));
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
@@ -178,24 +198,45 @@ export const Contact: React.FC = () => {
                 <label htmlFor="phone" className="block text-xs font-bold text-[#111111] mb-1.5">
                   Phone Number <span className="text-red-600">*</span>
                 </label>
-                <input
-                  id="phone"
-                  type="tel"
-                  required
-                  value={phone}
-                  onChange={(e) => {
-                    setPhone(e.target.value);
-                    if (errors.phone) setErrors({ ...errors, phone: undefined });
-                  }}
-                  placeholder="Enter your phone / WhatsApp number"
-                  className={`w-full rounded-full border bg-[#F3F4F4] px-5 py-3 text-sm focus:bg-white focus:outline-none focus:ring-2 ${
-                    errors.phone
-                      ? 'border-red-500 focus:ring-red-200'
-                      : 'border-[#E5E7EB] focus:border-[#0B1F3A] focus:ring-[#0B1F3A]/15'
-                  }`}
-                />
+                <div className={`flex w-full items-center overflow-hidden rounded-full border bg-[#F3F4F4] transition focus-within:bg-white focus-within:ring-2 ${
+                  errors.phone
+                    ? 'border-red-500 focus-within:ring-red-200'
+                    : 'border-[#E5E7EB] focus-within:border-[#0B1F3A] focus-within:ring-[#0B1F3A]/15'
+                }`}>
+                  <div className="relative flex h-11 shrink-0 items-center gap-1 pl-4 pr-3 text-base text-[#111111]">
+                    <span aria-hidden="true">{selectedCountry.flag}</span>
+                    <ChevronDown aria-hidden="true" className="h-3.5 w-3.5 text-[#667085]" />
+                    <select
+                      id="country-code"
+                      aria-label="Country calling code"
+                      value={countryCode}
+                      onChange={(e) => setCountryCode(e.target.value)}
+                      className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                    >
+                      {COUNTRY_CODES.map(({ country, code, flag }) => (
+                        <option key={`${country}-${code}`} value={code}>{`${flag} ${country} (${code})`}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <input
+                    id="phone"
+                    type="tel"
+                    inputMode="numeric"
+                    autoComplete="tel-national"
+                    required
+                    maxLength={14}
+                    value={phone}
+                    onChange={(e) => {
+                      setPhone(e.target.value.replace(/\D/g, '').slice(0, 14));
+                      if (errors.phone) setErrors({ ...errors, phone: undefined });
+                    }}
+                    placeholder="Local phone number"
+                    aria-describedby={errors.phone ? 'phone-error' : undefined}
+                    className="h-11 w-full min-w-0 border-0 bg-transparent px-1 pr-4 text-sm text-[#111111] outline-none placeholder:text-[#667085] focus:ring-0"
+                  />
+                </div>
                 {errors.phone && (
-                  <p className="mt-1 text-xs text-red-600 flex items-center gap-1">
+                  <p id="phone-error" className="mt-1 text-xs text-red-600 flex items-center gap-1">
                     <AlertCircle className="w-3.5 h-3.5" />
                     {errors.phone}
                   </p>
