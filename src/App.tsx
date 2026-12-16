@@ -2,7 +2,6 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { WhatsAppButton } from './components/WhatsAppButton';
 import { ScrollToTop } from './components/ScrollToTop';
 import { WhatsAppReturnNotice } from './components/WhatsAppReturnNotice';
 import { Home } from './pages/Home';
@@ -30,7 +29,6 @@ export const App: React.FC = () => {
           </Routes>
         </main>
         <Footer />
-        <WhatsAppButton />
         <WhatsAppReturnNotice />
       </div>
     </BrowserRouter>

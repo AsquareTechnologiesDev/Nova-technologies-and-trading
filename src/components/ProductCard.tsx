@@ -47,9 +47,10 @@ interface ProductCardProps {
   iconOnlyActions?: boolean;
   showEnquiry?: boolean;
   hideEnquiryOnMobile?: boolean;
+  stackActionsOnMobile?: boolean;
 }
 
-export const ProductCard: React.FC<ProductCardProps> = ({ product, onViewDetails, showFeatures = false, compact = false, mobileCompact = false, iconOnlyActions = false, showEnquiry, hideEnquiryOnMobile = false }) => {
+export const ProductCard: React.FC<ProductCardProps> = ({ product, onViewDetails, showFeatures = false, compact = false, mobileCompact = false, iconOnlyActions = false, showEnquiry, hideEnquiryOnMobile = false, stackActionsOnMobile = false }) => {
   const showEnquiryAction = showEnquiry ?? !compact;
   return (
     <article className="group bg-white border border-[#E5E7EB] rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:border-[#0B1F3A] hover:shadow-md">
@@ -126,7 +127,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onViewDetails
           </ul>
         )}
 
-        <div className={`mt-auto pt-2 border-t border-[#E5E7EB] grid ${compact ? (showEnquiryAction ? 'grid-cols-2 sm:pt-3' : 'grid-cols-1 sm:pt-3') : hideEnquiryOnMobile ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-2'} gap-2.5`}>
+        <div className={`mt-auto pt-2 border-t border-[#E5E7EB] grid ${compact ? (showEnquiryAction ? 'grid-cols-2 sm:pt-3' : 'grid-cols-1 sm:pt-3') : hideEnquiryOnMobile || stackActionsOnMobile ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-2'} gap-2.5`}>
           {onViewDetails ? (
             <Button
               type="button"

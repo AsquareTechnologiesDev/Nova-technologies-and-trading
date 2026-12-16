@@ -67,7 +67,7 @@ export const Home: React.FC = () => {
   };
 
   return (
-    <div className="bg-white text-[#111111]">
+    <div className="w-full max-w-full overflow-x-hidden bg-white text-[#111111]">
       {/* Rotating connectivity hero */}
       <section className="relative isolate min-h-[380px] overflow-hidden bg-[#081529] sm:min-h-[490px] lg:min-h-[540px]">
         <img
@@ -228,7 +228,7 @@ export const Home: React.FC = () => {
           <div ref={productTrackRef} onScroll={updateProductScroll} className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {featuredProducts.map((product) => (
               <div key={product.id} className="home-product-slide snap-start">
-                <ProductCard product={product} showFeatures mobileCompact iconOnlyActions showEnquiry hideEnquiryOnMobile />
+                <ProductCard product={product} showFeatures mobileCompact iconOnlyActions showEnquiry />
               </div>
             ))}
           </div>
