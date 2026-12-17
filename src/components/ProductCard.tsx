@@ -134,13 +134,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onViewDetails
               variant="outline"
               size="sm"
               onClick={() => onViewDetails(product)}
-              className={iconOnlyActions ? '!h-11 !w-11 !min-w-11 !justify-self-center !rounded-full !p-0 sm:!h-auto sm:!w-full sm:!min-w-0 sm:!justify-self-auto sm:!px-4 sm:!py-2' : 'w-full'}
+              className={iconOnlyActions ? 'relative !h-11 !w-11 !min-w-11 !justify-self-center !rounded-full !p-0 sm:!h-auto sm:!w-full sm:!min-w-0 sm:!justify-self-auto sm:!px-4 sm:!py-2' : 'w-full'}
             >
               <Eye className="w-3.5 h-3.5" />
               <span className={iconOnlyActions ? 'sr-only sm:not-sr-only' : undefined}>Details</span>
             </Button>
           ) : (
-            <Button to={`/products/${product.slug}`} variant="outline" size="sm" className={iconOnlyActions ? '!h-11 !w-11 !min-w-11 !justify-self-center !rounded-full !p-0 sm:!h-auto sm:!w-full sm:!min-w-0 sm:!justify-self-auto sm:!px-4 sm:!py-2' : 'w-full'}>
+            <Button to={`/products/${product.slug}`} variant="outline" size="sm" className={iconOnlyActions ? 'relative !h-11 !w-11 !min-w-11 !justify-self-center !rounded-full !p-0 sm:!h-auto sm:!w-full sm:!min-w-0 sm:!justify-self-auto sm:!px-4 sm:!py-2' : 'w-full'}>
               <Eye className="w-3.5 h-3.5" />
               <span className={iconOnlyActions ? 'sr-only sm:not-sr-only' : undefined}>Details</span>
             </Button>
@@ -151,7 +151,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onViewDetails
               state={{ product }}
               variant="primary"
               size="sm"
-              className={`${iconOnlyActions ? '!h-11 !w-11 !min-w-11 !justify-self-center !rounded-full !p-0 sm:!h-auto sm:!w-full sm:!min-w-0 sm:!justify-self-auto sm:!px-4 sm:!py-2' : 'w-full'} ${hideEnquiryOnMobile ? 'hidden sm:inline-flex' : ''}`}
+              className={`${iconOnlyActions ? 'relative !h-11 !w-11 !min-w-11 !justify-self-center !rounded-full !p-0 sm:!h-auto sm:!w-full sm:!min-w-0 sm:!justify-self-auto sm:!px-4 sm:!py-2' : 'w-full'} ${hideEnquiryOnMobile ? 'hidden sm:inline-flex' : ''}`}
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span className={iconOnlyActions ? 'sr-only sm:not-sr-only' : undefined}>Enquire</span>
